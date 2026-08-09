@@ -1,3 +1,5 @@
 per-device/
 per-device/**
 per-device/*.lua
+./per-device/variables.lua
+per-device/variables.lua
