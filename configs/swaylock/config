@@ -1,0 +1,71 @@
+# Gruvbox Dark theme for swaylock (vanilla swaylock >= 1.7)
+# Install: cp config ~/.config/swaylock/config
+#
+# Palette
+#   bg0  282828   bg1 3c3836   bg2 504945   fg  ebdbb2   gray 928374
+#   red  fb4934   green b8bb26 yellow fabd2f  blue 83a598
+#   purple d3869b aqua 8ec07c  orange fe8019
+
+# --- Behaviour ---
+ignore-empty-password
+show-failed-attempts
+indicator-caps-lock
+show-keyboard-layout
+daemonize
+
+# --- Background ---
+color=282828
+# Uncomment to use a wallpaper instead of a solid color:
+# image=~/Pictures/wallpaper.png
+# scaling=fill
+
+# --- Indicator geometry ---
+indicator-idle-visible
+indicator-radius=100
+indicator-thickness=10
+
+# --- Font ---
+font=monospace
+font-size=22
+
+# --- Idle / typing ---
+inside-color=282828
+ring-color=504945
+line-color=00000000
+text-color=ebdbb2
+separator-color=00000000
+
+# Key press / backspace highlights
+key-hl-color=fabd2f
+bs-hl-color=fb4934
+
+# --- Verifying ---
+inside-ver-color=282828
+ring-ver-color=83a598
+line-ver-color=00000000
+text-ver-color=83a598
+
+# --- Wrong password ---
+inside-wrong-color=282828
+ring-wrong-color=fb4934
+line-wrong-color=00000000
+text-wrong-color=fb4934
+
+# --- Cleared ---
+inside-clear-color=282828
+ring-clear-color=8ec07c
+line-clear-color=00000000
+text-clear-color=8ec07c
+
+# --- Caps Lock ---
+inside-caps-lock-color=282828
+ring-caps-lock-color=fe8019
+line-caps-lock-color=00000000
+text-caps-lock-color=fe8019
+caps-lock-key-hl-color=fabd2f
+caps-lock-bs-hl-color=fb4934
+
+# --- Keyboard layout box ---
+layout-bg-color=3c3836
+layout-border-color=504945
+layout-text-color=ebdbb2
