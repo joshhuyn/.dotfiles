@@ -1,0 +1,68 @@
+/**
+ * ROFI Color theme - dmenu style, Gruvbox Dark
+ * Based on dmenu theme by Qball (Copyright: Dave Davenport)
+ */
+
+* {
+    /* Gruvbox dark palette */
+    gruvbox-bg:        #282828;
+    gruvbox-bg1:       #3c3836;
+    gruvbox-fg:        #ebdbb2;
+    gruvbox-gray:      #a89984;
+    gruvbox-yellow:    #fabd2f;
+    gruvbox-orange:    #fe8019;
+    gruvbox-red:       #fb4934;
+
+    background-color:  @gruvbox-bg;
+    border-color:      @gruvbox-bg1;
+    text-color:        @gruvbox-fg;
+    font:              "Times New Roman 12";
+}
+window {
+    anchor:     north;
+    location:   north;
+    width:      100%;
+    padding:    4px;
+    children:   [ horibox ];
+}
+horibox {
+    orientation: horizontal;
+    children:   [ prompt, entry, listview ];
+}
+prompt {
+    text-color: @gruvbox-yellow;
+    padding:    0px 6px 0px 2px;
+}
+entry {
+    expand:            false;
+    width:             10em;
+    placeholder-color: @gruvbox-gray;
+    cursor-color:      @gruvbox-orange;
+}
+listview {
+    layout:     horizontal;
+    spacing:    5px;
+    lines:      100;
+}
+element {
+    padding: 0px 2px;
+}
+element normal.urgent {
+    text-color: @gruvbox-red;
+}
+element normal.active {
+    text-color: @gruvbox-yellow;
+}
+element selected {
+    background-color: @gruvbox-yellow;
+    text-color:       @gruvbox-bg;
+}
+element selected.urgent {
+    background-color: @gruvbox-red;
+    text-color:       @gruvbox-bg;
+}
+
+element-text, element-icon {
+  background-color: inherit;
+  text-color: inherit;
+}
