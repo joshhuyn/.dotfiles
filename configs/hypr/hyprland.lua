@@ -7,13 +7,6 @@ require("per-device/variables")
 hl.on("window.active", function()
 end)
 
--- somewhere in your Hyprland config
-package.path = package.path .. ";./?.lua;./?/init.lua"
-local smw = require("plugins.split-monitor-workspaces")
-
-smw.setup({
-    workspace_count = 10,
-})
 
 hl.monitor({
     output   = "",
@@ -26,12 +19,6 @@ for _, monitor in ipairs(MONITORS) do
     local isDisabled = monitor.disabled
 
     hl.monitor({ output = monitor.output, disabled = isDisabled, mode = monitor.mode, position = monitor.position, scale = monitor.scale })
-
-    if not isDisabled then
-        for i = monitor.minWorkspace,monitor.maxWorkspace do
-            hl.workspace_rule({ workspace = i, monitor = monitor.output })
-        end
-    end
 end
 
 -- ==================
@@ -138,12 +125,6 @@ function updateWindowRule(opacity)
     hl.dispatch(hl.dsp.window.pin({ action = "set" }))
 end
 
-hl.config { plugin = { dynamic_cursors = {
-    enabled = true,
-    mode = "stretch"
-}}}
-
-
 -- ==================
 -- GENERAL LAYOUT
 -- ==================
@@ -246,15 +227,31 @@ local menu = "rofi -show drun"
 
 local mainMod = "SUPER"
 
-for i = 1, smw.get_amount_of_workspaces() do
-    local n = tostring(i)
-    if n == "10" then n = "0" end
-    hl.bind(mainMod .. " +" .. n, smw.workspace(n))
-    hl.bind(mainMod .. " + SHIFT +" .. n, smw.move_to_workspace_silent(n))
+-- PER MONITOR WORKSPACES
+MONITOR_WORKSPACE_MAP = {}
+
+for _, m in ipairs(hl.get_monitors()) do
+    MONITOR_WORKSPACE_MAP[m.name] = m.id * 10;
 end
 
-hl.bind(mainMod .. " + E", smw.workspace("empty"))
-hl.bind(mainMod .. " + SHIFT + E", smw.move_to_workspace("empty"))
+for i = 1, 10 do
+    local n = tostring(i)
+    if n == "10" then n = "0" end
+
+    hl.bind(mainMod .. " +" .. n, function()
+        local num = MONITOR_WORKSPACE_MAP[hl.get_active_monitor().name]
+        if i == 10 then num = num + 10 end
+        hl.dispatch(hl.dsp.focus({ workspace = (num + n) }))
+    end)
+
+    hl.bind(mainMod .. " + SHIFT +" .. n, function()
+        local num = MONITOR_WORKSPACE_MAP[hl.get_active_monitor().name]
+        if i == 10 then num = num + 10 end
+        hl.dispatch(hl.dsp.window.move({ workspace = num + n }))
+    end)
+end
+-- PER MONITOR WORKSPACES end
+
 
 hl.bind(mainMod .. " + ALT + l", hl.dsp.exec_cmd("swaylock"))
 
